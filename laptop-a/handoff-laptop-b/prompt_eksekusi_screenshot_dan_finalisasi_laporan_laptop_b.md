@@ -7,7 +7,7 @@ tags:
   - agent-desktop
   - capstone-report
 owner: Laptop A
-updated: 2026-11-26
+updated: 2026-12-01
 status: active
 ---
 
@@ -58,14 +58,15 @@ Sesuai arahan pengguna, pengambilan gambar Unity diusahakan **menampilkan seluru
 Salin teks berikut ke sesi chat **Laptop B**:
 
 ```markdown
-Halo Laptop B! Sesuai instruksi pengguna dan update terbaru dari Laptop A, seluruh konten tekstual Laporan Capstone (Bab I–V, Subbab 4.6 Game Loop Sesi 5, Subbab 4.7 Tabel Latensi & FPS, Subbab 4.8 Evaluasi Ergonomi SUS/Borg RPE, serta Bab V Kesimpulan & Saran) telah LENGKAP dan tersinkronisasi di docs/Laporan_Capstone_Fanamir.md, docs/Laporan_Capstone_Fanamir.docx, dan docs/Laporan Capstone Fanamir.docx.
+Halo Laptop B! Sesuai instruksi pengguna dan pembaruan final dari Laptop A, seluruh konten tekstual Laporan Capstone (Bab I–V) telah DISINKRONKAN PENUH dengan implementasi terbaru di docs/Laporan_Capstone_Fanamir.md, docs/Laporan_Capstone_Fanamir.docx, dan docs/Laporan Capstone Fanamir.docx, mencakup:
+- Momentum v5.0 (16–150 m/s), Air Pose Lockout di darat, takeoff wajib 3 kepakan, deadzone kemudi ±0.08, slider Steering Sensitivity, toggle Steep Bouncy Collision, dan aturan escape desa (3x kepak Pyrewood/Solaria vs Tuck Dive Zephyria).
+- Loading Screen SCREEN 11 (Celestial Twilight Horizon via LoadSceneAsync), perombakan Side-Docked Village Challenge HUD minimalis (416×520 px + 3 emblem kustom; Gambar 4.6 juga sudah diperbarui di DOCX), Juicy UI Pilar 2, serta 158 sprite PNG UI.
+- Skybox eksternal Fantasy Skybox FREE (FS003_Day) + 16 gugusan awan 3D Quaternius (PF_StylizedClouds) + 10 VFX Effekseer Pilar 1 beserta perbaikan arah -Z dan loop kontinu #14 Propeller Dash.
+- Pembersihan Daftar Tabel (label [Placeholder] pada Tabel 4.3 & 4.4 sudah dihapus), perapian urutan Bab 4.7, penghapusan duplikasi Bab 5.1, pembaruan Bab 5.2 Saran, pelengkapan Daftar Pustaka (Borg 1998 & Brooke 1996), serta pembaruan status Lampiran 2 ke Draft Editorial VectorCraft.
 
-Halaman Sampul dan section Nama Kelompok juga telah DIREVISI penuh:
-- Spacing Table 0 section nama kelompok telah ditata rapi di tengah (CENTER), kolom seimbang (Nama: 2.5", Titik Dua: 0.35", NIM: 1.5"), dan 6 baris kosong telah dibersihkan.
-- Blok Dosen Pembimbing dan Koordinator Prodi / Kaprodi telah ditambahkan pada Halaman Sampul dan Halaman Pengesahan sesuai ketentuan Lampiran 6A.
-- Gambar 2.1 telah diperbarui dengan diagram resmi Topologi CV Hibrida Fanamir (17 Keypoints COCO + 3 Titik Wajah MediaPipe + Seated Virtual Hips + skema warna dwi-warna Oranye-Kanan dan Sian-Kiri).
+CATATAN TRANSFER: Pastikan berkas `docs/Laporan Capstone Fanamir.docx` dan `docs/Laporan_Capstone_Fanamir.docx` di Laptop B adalah salinan terbaru yang baru dikirim dari Laptop A sebelum menjalankan injeksi!
 
-Tugas kamu sekarang di Laptop B adalah melengkapi 5 tangkapan layar (screenshot) aktual dan menginjeksinya ke dalam berkas laporan .docx.
+Tugas kamu sekarang di Laptop B adalah melengkapi 5 tangkapan layar (screenshot) aktual yang masih ber-placeholder dan menginjeksinya ke dalam berkas laporan .docx.
 
 PENTING — FORMAT SCREENSHOT UNITY:
 Saat mengambil screenshot terkait Unity (Gambar 4.3 dan Gambar 4.4), WAJIB mengambil FULL JENDELA UNITY EDITOR (seluruh jendela Unity lengkap dengan Title bar, Main Menu, Hierarchy, Scene/Game view, Inspector, dan toolbar), BUKAN hanya crop kecil Game view. Kamu bisa menggunakan skill `agent-desktop` atau otomasi desktop Windows/Pillow agar tampilannya natural dan meyakinkan untuk laporan akademik!

@@ -4,12 +4,95 @@ tags:
   - devlog
   - laptop-a
 owner: Laptop A
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 # 📝 Devlog — Laptop A
 
 > Catatan kronologis keputusan desain, ide, arsitektur, dan pembaruan dokumentasi dari **Laptop A**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-01 — Sinkronisasi Final Laporan Capstone (`.docx` & `.md`) Sebelum Pengiriman ke Laptop B (`misc/sync_laporan_latest.py`)
+- **Sinkronisasi Fitur Terbaru (`26–27 Nov`):** Memperbarui [`docs/Laporan Capstone Fanamir.docx`](file:///e:/Semester%205/Game/AR%20Dragon/docs/Laporan%20Capstone%20Fanamir.docx), [`docs/Laporan_Capstone_Fanamir.docx`](file:///e:/Semester%205/Game/AR%20Dragon/docs/Laporan_Capstone_Fanamir.docx), dan [`docs/Laporan_Capstone_Fanamir.md`](file:///e:/Semester%205/Game/AR%20Dragon/docs/Laporan_Capstone_Fanamir.md) agar memuat:
+  1. **Momentum v5.0 & Kontrol Halus:** Rentang kecepatan `16–150 m/s` (`#13 Tuck Dive` `30–100 m/s`, `#14 Propeller Dash` `40–100 m/s` & `80–150 m/s` saat Momentum `100%`), *Air Pose Lockout* di darat, takeoff wajib `3x` kepakan, *deadzone* `±0.08`, slider `Steering Sensitivity`, toggle `Steep Bouncy Collision`, dan aturan escape desa (`3x` kepak Pyrewood/Solaria vs `Tuck Dive` Zephyria).
+  2. **UI Terpadu (`158` PNG), `SCREEN 11` Loading Screen, Minimalist HUD `416×520`, & Juicy UI:** Memperbarui Subbab 3.7, 4.4, 4.6, dan mengganti citra `Gambar 4.6` (`word/media/image13.png`) di `.docx` ke [`03B_SideDocked_ChallengeHUD_Improved.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/UI_Unity_Export/Designs/03B_SideDocked_ChallengeHUD_Improved.png).
+  3. **Skybox `FS003_Day`, Awan 3D Quaternius, & VFX Pilar 1:** Mencakup `BiomeAtmosphereController` 7-state, `16` gugusan awan 3D `PF_StylizedClouds`, 10 VFX Effekseer + dual `TrailRenderer`, koreksi orientasi `-Z`, dan perbaikan loop kontinu `#14 Propeller Dash`.
+- **Perbaikan Struktural & Redaksional `.docx`:** Menghapus tag `[Placeholder]` pada entri Daftar Tabel (`Tabel 4.3` & `Tabel 4.4`), menyinkronkan caption `Gambar 2.1` di Bab II, memindahkan paragraf pengantar Subbab 4.7 ke posisi sebelum `Tabel 4.3`, menghapus 4 paragraf duplikat lama di Bab 5.1, memperbarui 4 poin Bab 5.2 Saran, melengkapi Daftar Pustaka (`Borg, 1998` & `Brooke, 1996`), serta memperbarui status Lampiran 2 ke Draft Editorial VectorCraft.
+- **Pembaruan Handoff:** Menyinkronkan [`prompt_eksekusi_screenshot_dan_finalisasi_laporan_laptop_b.md`](file:///e:/Semester%205/Game/AR%20Dragon/brain/laptop-a/handoff-laptop-b/prompt_eksekusi_screenshot_dan_finalisasi_laporan_laptop_b.md) agar Laptop B siap melakukan injeksi 5 screenshot placeholder.
+
+---
+
+## 2026-11-29 — Perombakan In-Place Poster Editorial Mengacu Referensi Layout Ke-2 (`Crash Bandicoot`) dengan Naga Tepat di Tengah (`Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`)
+- **Pembaruan Langsung Tanpa File Baru (`912` langkah, `0` error/warning/overflow):** Memperbarui [`Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Editorial.vectorcraft) dan [`Poster_Capstone_Fanamir_A2_Editorial.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Editorial.png) mengikuti struktur infografis koran/majalah referensi ke-2 (*warm parchment cream* `#F7F0DC`, garis pemisah geometris *terracotta-gold*, dan hierarki multi-kolom padat teks):
+  1. **Baris Atas (4 Kolom Editorial):** Masalah Sedenter (`PH_01`), Ringkasan Produk dengan *Drop-Cap* `'F'`, Modul Dual-Port UDP & AI Vision (`PH_02`, `PH_03`), serta Rig 47 Tulang & VFX (`PH_04`).
+  2. **Zona Tengah — Naga di Tengah (`Hero_Fanamir_Centered_Vector`):** Judul utama `FANAMIR: THE SKY GUARDIAN` + **Fanamir vektor tepat di tengah** di atas emblem *Sun-Crest Mandala* (`cx=595, cy=636`), diapit angka besar (`33.7 ms`, `58.4–60 FPS`, `83.6 SUS`, `12.2 RPE`), *Decoupling/No-Decay*, dan *Fisika Terbang v5.0*.
+  3. **Pita 6 Kolom Horizontal:** 3 Gestur Utama (`Pose Y`, `Pose T`, `Pose A/Dash`) & 3 Biome Desa (`Zephyria`, `Pyrewood`, `Solaria`) masing-masing ber-slot *placeholder* (`PH_Row6_1..6`).
+  4. **Bagian Bawah:** Alur *Timeline* 4 Tahap terhubung titik (`Tahap 01..04` + `PH_05`), Evaluasi Kebugaran & Ergonomi `n=15` (`PH_06`), kolom kanan **Potensi Implementasi Dunia Nyata** (`PH_07`), serta footer Kelompok 4 + `PH_Logo_PNUP` & `PH_QR_Code`.
+
+---
+
+## 2026-11-28 — Penyematan Vektor Hero Fanamir & Panel Capaian Kunci ke Poster Editorial (`Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`)
+- Mengganti `PH_02` pada [`Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Editorial.vectorcraft) dengan ilustrasi **Hero Fanamir** hasil *vector trace* (`imageTrace.makeAndExpand` dari `hero_fanamir_cutout.png`, posisi `[280, 336, 398, 267]`) tepat di atas alur energi merah-emas tanpa menutupi teks panel samping.
+- Menambahkan panel **Ringkasan Capaian Kunci Sistem** (`33.7 ms`, `60 FPS`, `SUS 83.6`, `19 POSE`) tepat di bawah Fanamir untuk mengisi ruang tengah secara seimbang, sementara seluruh slot gambar lainnya dipertahankan sebagai *placeholder* sesuai permintaan pengguna (`486` langkah, `0` error/warning, dibuka live di VectorCraft).
+
+---
+
+## 2026-11-28 — Pembaruan Desain Poster Editorial Padat Teks & Slot Placeholder (`Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`)
+- **Perombakan Konten & Kepadatan Teks Mengacu Layout Infografis *The Straits Times*:**
+  - Merespons evaluasi bahwa poster sebelumnya masih minim teks penjelasan ilmiah dan gambar akan dimasukkan mandiri oleh pengguna.
+  - Menyusun ulang poster A2 Vertikal (`1190.55 × 1683.78 pt`) dengan **10 blok teks ilmiah terstruktur & terukur** (Ringkasan Inovasi, `01` Latar Belakang & Solusi, `02` Arsitektur AI & Dual-Port UDP, `03` Kontrol 19 Pose & *Decoupling Rule*, `04` Animasi 47 Tulang & VFX Effekseer, `05` Misi Pemulihan 3 Biome Desa pada kolom kuning kiri, `06` Mekanisme Exergaming & Loop, `07` Prinsip Kerja 5 Tahap, `08` Uji Performa & Latensi `33.70 ms / 58.4–60.0 FPS`, `09` Evaluasi Ergonomi `n=15` `SUS 83.6 / Borg RPE 12.2 / 100% bebas nyeri`, dan `10` Potensi Implementasi Dunia Nyata 4 kolom).
+  - Mengubah seluruh elemen gambar menjadi **slot *placeholder* vektor berbingkai putus-putus & berlabel jelas** (`PH_01` Latar Masalah, `PH_02` Hero Fanamir di atas alur energi merah-emas, `PH_03` Diagram Pose, `PH_04A–C` 3 Biome, `PH_05` Screenshot Gameplay, `PH_06_1–4` 4 Ikon Implementasi, `PH_Logo_PNUP`, & `PH_QR_Code`).
+- **Verifikasi & Live Open:** `457` langkah CLI tanpa error/overflow, tersimpan di [`assets/Poster_Capstone_Fanamir_A2_Editorial.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Editorial.vectorcraft) (`484,525 B`) & [`assets/Poster_Capstone_Fanamir_A2_Editorial.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Editorial.png) (`416,391 B`), terverifikasi visual bersih tanpa tabrakan teks, dan langsung dibuka di aplikasi VectorCraft live via MCP.
+
+---
+
+## 2026-11-27 — Perakitan Poster Final A2 Vertikal Draft 1 di VectorCraft Live (`Poster_Capstone_Fanamir_A2_Final.vectorcraft`)
+- **Persiapan Aset Ilustrasi (`assets/poster_assets/`):** Menyimpan 3 hasil generate Google Flow (`hero_fanamir_raw.jpg`, `illu_problem_raw.jpg`, `illu_portal_raw.jpg`), melakukan pembersihan latar (*flood-fill transparent cutout*) & pembersihan noda bahu sayap Fanamir (`hero_fanamir_cutout.png`, `illu_problem_cutout.png`, `illu_portal_cutout.png`).
+- **Perakitan di VectorCraft (`349` langkah, `0` error/warning):**
+  - Mengonversi **Hero Fanamir** menjadi vektor murni tajam via `imageTrace.makeAndExpand` (sirip ekor *leaf-shaped* radial, kristal dada biru, sayap 4 jari), menempatkan `logo_pnup.png`, ilustrasi Masalah & Portal Kanan, 4 ikon pose (`UI_Pose_07/08/13/14`), dan 3 kartu miring biome (`UI_Biome_01..03_Raw.png`).
+  - Melengkapi infografis *Radial Wedge Chart* performa, *Horizontal 5-Node Pipeline Timeline*, *Bar Chart* FPS (`60.0 / 59.8 / 58.4 / 59.1`), lencana `SUS 83.6` & `RPE 12.2`, motif daun 3-warna di atas kartu *07 Potensi Implementasi*, dan slot QR Code.
+- **Output:** [`assets/Poster_Capstone_Fanamir_A2_Final.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Final.vectorcraft) (`18,350,205 B`) dan pratinjau [`assets/Poster_Capstone_Fanamir_A2_Final.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Final.png) (`1,221,199 B`), sudah terverifikasi visual bersih dan dibuka langsung di VectorCraft live via MCP.
+
+---
+
+## 2026-11-27 — Revisi Wireframe v3 Mengikuti DNA Layout Kolase Referensi & Penyusunan Prompt NanoBanana Fanamir
+- **Revisi Wireframe v3 (`assets/Poster_Capstone_Fanamir_A2_Wireframe_v3.vectorcraft`):** Merombak ulang tata letak agar mendekati kedua referensi layout (*Fulgor Rebelde* & *The Substance*): menghilangkan kotak grid kaku, menambahkan siluet kiri + portal kanan mengapit *stacked tilted headline ribbons*, tebasan diagonal + *starburst* di balik *Center Hero Fanamir* + oval *quote bubble*, *floating unboxed icon list* + *radial wedge chart* kiri, tumpukan kartu biome miring di kanan, *horizontal 5-node pipeline timeline*, serta *bar chart* FPS + kartu potensi implementasi di bawah (`325` langkah, `0` error/warning).
+- **Katalog Prompt NanoBanana & Referensi Model Naga:** Menyiapkan prompt siap salin untuk menghasilkan ilustrasi **Center Hero Fanamir** serta aset kolase kiri/kanan atas bergaya *Mondo flat-vector cel-shaded*, lengkap dengan lampiran 3 gambar acuan resmi dari [`assets/remodel naga v3/`](file:///e:/Semester%205/Game/AR%20Dragon/assets/remodel%20naga%20v3/) (`Dragon_Preview_Perspective.png`, `Dragon_Preview_Front.png`, `Dragon_Preview_Side.png`).
+
+---
+
+## 2026-11-27 — Pembuatan Wireframe v3 Menggabungkan 2 Referensi Layout (*Central Hero Aura, Tilted Ribbons, & Timeline*) di VectorCraft Live
+- **Komposisi Baru Mengacu 2 Referensi Layout (*Fulgor Rebelde* & *The Substance*):**
+  1. **Top Editorial Zone (`02_Top_Tilted_Headlines`):** Pita judul bertingkat miring (**FANAMIR** / **THE SKY GUARDIAN** / subjudul) diapit 2 slot ilustrasi kiri-kanan (*Masalah Sedenter* vs *1 Webcam $\to$ Dunia 3D*).
+  2. **Centerpiece Hero & Aura (`01_Base_&_Central_Aura`, `03_Center_Hero_&_Callout`):** Naga Fanamir ditempatkan di pusat kanvas di depan tebasan diagonal & *starburst* geometris, ditopang oval *value-proposition callout* (`58.4–60 FPS · 33.7 ms`).
+  3. **Left & Right Infographic Flanks (`04_Left_&_Right_Flanks`):** Sisi kiri (*01 Masalah & Solusi*, *02 Kontrol Gestur Y-T-A*, & *Grafik Radial Spesifikasi*), sisi kanan (*03 Akurasi Tanpa Sensor* & *04 Misi 3 Biome Desa*).
+  4. **Horizontal Pipeline Timeline (`05_Horizontal_Pipeline_Timeline`):** Garis waktu 5 node (`Webcam 720p` $\to$ `YOLOv8 + MP` $\to$ `One-Euro` $\to$ `Dual UDP` $\to$ `Unity 6 URP`).
+  5. **Lower Evaluation & Potential Split (`06_Lower_Evaluation_&_Potential`, `07_Footer_&_QR`):** Kiri berisi *Bar Chart* FPS (`60.0 / 59.8 / 58.4 / 59.1`) + 3 lencana metrik (`SUS 83.6`, `RPE 12.2`, `100% Bebas Nyeri`), kanan berisi *07 Potensi Implementasi Dunia Nyata*, diikuti pita *tagline* penuh, kredit Kelompok 4, dan slot QR Code.
+- **Hasil & Buka Live:** Tersimpan di [`assets/Poster_Capstone_Fanamir_A2_Wireframe_v3.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe_v3.vectorcraft) (`505,610 B`, `0` error/warning), pratinjau [`assets/Poster_Capstone_Fanamir_A2_Wireframe_v3.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe_v3.png), dan sudah dibuka di tab VectorCraft live via MCP.
+
+---
+
+## 2026-11-27 — Adaptasi Art Style Referensi (*Mondo Flat-Vector Shards*), Wireframe v2, & Koneksi Live VectorCraft MCP
+- **Integrasi VectorCraft MCP:** Menambahkan server `vectorcraft` (`E:\ArtCraft\Apps\VectorCraft\vectorcraft-cli.exe mcp`) ke `mcp_config.json` dan memverifikasi koneksi live ke `vectorcraft.exe --control 7979` (`PID 15476`).
+- **Wireframe v2 Mengacu Referensi Poster *The Sinister Six* (Mondo Editorial):**
+  - Mengadaptasi ciri visual utama referensi: latar kertas krem hangat (`#F4EFE2`), judul editorial (`Cinzel Decorative`) + paragraf masalah/solusi ber-*drop cap* di kiri atas, slot hero raksasa **Fanamir** di kanan atas yang menembus batas panel (*pop-out*), panel poligon gelap miring (`#18242E` / `#243442`) dengan *gutter* diagonal paralel, serta 3 panel biome miring (*Zephyria*, *Pyrewood*, *Solaria*) lengkap dengan ikon lingkaran medali & slot pose pop-out.
+  - Dibangun bersih (`362` langkah, `0` error/warning/overflow), diekspor ke [`assets/Poster_Capstone_Fanamir_A2_Wireframe_v2.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe_v2.png), disimpan ke [`assets/Poster_Capstone_Fanamir_A2_Wireframe_v2.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe_v2.vectorcraft) (`461,034 B`), dan dibuka langsung di jendela VectorCraft live via MCP `open_file`.
+
+---
+
+## 2026-11-27 — Brainstorming & Pembuatan Wireframe Poster Capstone A2 Vertikal di VectorCraft
+- **Keputusan Desain Bersama Pengguna:**
+  - **Format & Orientasi:** Ukuran cetak **A2 Vertikal** ($420 \times 594\text{ mm}$ / `1190.55 × 1683.78 pt`, 300 PPI) memenuhi ketentuan Lampiran 6B (*Poster Capstone Project*).
+  - **Konsep Visual:** **Konsep 2 (*Sky Guardian Key-Art Hero*)** — 33% area atas khusus *key-art* Fanamir & kepulauan melayang, 67% area bawah kartu infografis bersih berlatar terang untuk keterbacaan jarak 1,5–2 m.
+  - **Tool & Eksekusi:** Dibangun langsung sebagai dokumen native **VectorCraft by ArtCraft** melalui `E:\ArtCraft\Apps\VectorCraft\vectorcraft-cli.exe run` (`338` command batch, `0` error/warning/overflow).
+- **Struktur 5 Layer & 7 Blok Konten Wireframe:**
+  1. `01_Canvas_&_Hero_Banner`: Header PNUP + Kelompok 4, placeholder *3D Dragon Render + Skybox*, judul **FANAMIR: THE SKY GUARDIAN**, dan 3 pil teknologi.
+  2. `02_Masalah_dan_Solusi`: Kartu perbandingan **01 · Latar Belakang Masalah** vs **02 · Solusi Rekayasa**.
+  3. `03_Prinsip_Kerja_&_Gameplay`: Diagram alur 4 tahap (**03 · Prinsip Kerja Sistem**: Webcam $\to$ AI CV $\to$ Dual-Port UDP `5052/5053` $\to$ Unity 6 URP), **04 · Kontrol Gestur Y-T-A & Propeller Dash**, dan **05 · Misi Pemulihan 3 Biome Desa** (*Zephyria*, *Pyrewood*, *Solaria*).
+  4. `04_Manfaat_&_Evaluasi`: **06 · Manfaat & Bukti Pengujian** dalam 5 kartu metrik (`33.7 ms`, `58.4–60 FPS`, `SUS 83.6`, `12.2 RPE`, `100%` bebas nyeri leher).
+  5. `05_Potensi_Implementasi_&_Footer`: **07 · Potensi Implementasi Dunia Nyata & Industri** (Home Fitness, Fisioterapi/Rehabilitasi, Edukasi/Edutainment) + Footer Kelompok 4 & slot **Placeholder QR Code** video demo.
+- **Output Tersimpan:** [`assets/Poster_Capstone_Fanamir_A2_Wireframe.vectorcraft`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe.vectorcraft) (`484,893 B`) dan pratinjau [`assets/Poster_Capstone_Fanamir_A2_Wireframe.png`](file:///e:/Semester%205/Game/AR%20Dragon/assets/Poster_Capstone_Fanamir_A2_Wireframe.png) (`263,536 B`, terverifikasi visual rapi).
 
 ---
 
