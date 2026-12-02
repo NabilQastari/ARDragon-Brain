@@ -4,12 +4,30 @@ tags:
   - devlog
   - laptop-b
 owner: Laptop B
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 # 🛠️ Devlog — Laptop B
 
 > Catatan kronologis pengembangan kode, debugging, pengujian Unity/Python, dan hasil build dari **Laptop B**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-02 — Pengambilan 5 Screenshot Final (Full Unity Window + CV + Kalibrasi Live) & Injeksi Otomatis ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
+- **Alat Bantu yang Ditambahkan:**
+  - `AR Dragon Sky Guardian/Assets/_Scripts/Gameplay/VillageZoneController.cs`: Menambahkan `#if UNITY_EDITOR` `OnDrawGizmos()` untuk menggambar silinder wireframe interaksi 3 desa (Narasi, Tantangan, & Sub-Marker Danau/Hutan) di Scene View.
+  - `AR Dragon Sky Guardian/Assets/Editor/ReportScreenshotUtility.cs`: Menambahkan menu `DragonWingAR/Report Screenshots/` (`1. Capture Gambar 4.3` & `2. Capture Gambar 4.4`) menggunakan `InternalEditorUtility.ReadScreenPixel` ber-ukuran `ContainerWindow` logis (`1536×864`, bebas margin hitam DPI scaling) serta penempatan Fanamir glide ~`115 m` menghadap Desa Zephyria di Play Mode.
+  - `ARDragonSkyGuardian_CV/capture_cv_screenshots.py`: Skrip capture interaktif berbasis `ThreadedCamera`, `YOLOv8n-pose`, `HybridPoseTracker`, `MouthTracker`, & `draw_debug_overlay` untuk menyimpan Gambar `3.3` & `4.1` sekaligus (`[S]`/`[Space]`).
+  - `misc/inject_screenshots_docx.py`: Skrip `python-docx` yang mengganti ke-5 tabel placeholder gambar (`3.3`, `4.1`, `4.3`, `4.4`, `4.7`) dengan paragraf gambar terpusat (`Inches(5.2)`).
+- **5 Tangkapan Layar Tersimpan di `docs/figures/raw_screenshots/`:**
+  1. `SS_CV_Webcam_3PointFace.png` (**Gambar 3.3**) — `755,179` B (`1280×720`, 3 titik wajah Nose/Mouth/Chin, `HEAD_PITCH: +0.28`, `Neutral Ref: -38.8 deg`).
+  2. `SS_CV_CleanPreview_FPS.png` (**Gambar 4.1**) — `766,544` B (`1280×720`, Clean CV Preview wireframe + 3 titik wajah + `FPS: 15`).
+  3. `SS_Unity_SceneView_VillageCylinders.png` (**Gambar 4.3**) — `922,150` B (`1536×864` Full Unity 6 Window Edit Mode pada `MainIsland_Gameplay.unity`, Hierarchy `VillageZones_Session4` terbuka & silinder 3 desa terlihat jelas).
+  4. `SS_InGame_BillboardMarker_150m.png` (**Gambar 4.4**) — `1,184,526` B (`1536×864` Full Unity 6 Window Play Mode, Fanamir glide menghadap Desa Zephyria dengan billboard `DESA ZEPHYRIA · 115m` aktif).
+  5. `Foto_Pengujian_Fisik_Tester.png` (**Gambar 4.7**) — `620,332` B (tangkapan layar pengujian live di layar Kalibrasi memperagakan pose di depan `[0] USB2.0 HD UVC WebCam` dengan `LIVE FANAMIR PREVIEW` aktif).
+- **Hasil Injeksi & Verifikasi (`docs/Laporan Capstone Fanamir.docx`):**
+  - `python misc/inject_screenshots_docx.py` menyisipkan **5/5** gambar secara otomatis (`Remaining placeholders: []`, total tabel berkurang `12 -> 7`, total paragraf bergambar `260 -> 265`, dan masing-masing paragraf tepat sebelum caption `Gambar 3.3`, `4.1`, `4.3`, `4.4`, `4.7` terverifikasi `has_img= True`).
+  - Scene aktif Unity Editor dikembalikan ke `Assets/_Scenes/MainMenu_Lobby.unity`.
 
 ---
 
