@@ -4,12 +4,22 @@ tags:
   - devlog
   - laptop-b
 owner: Laptop B
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🛠️ Devlog — Laptop B
 
 > Catatan kronologis pengembangan kode, debugging, pengujian Unity/Python, dan hasil build dari **Laptop B**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-03 — Penambahan Screenshot Card Minum Air Danau Zephyria (`Gambar 4.7`) ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
+- **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Danau_MinumAir.png`, `1920×1080`, `1,287,958` B):**
+  - Dirender dari Play Mode `MainIsland_Gameplay.unity` pada `SubMarker_DanauZephyria` (`PyrewoodLake`, `#15B-1 Water Siphon`) saat Fanamir melayang di atas danau mengisap air (`WaterSiphon` + `MouthIntake` VFX) dengan Side-Docked Challenge HUD `PF_VillageChallengeOverlay` (`416×520 px`) menampilkan `DANAU ZEPHYRIA` · `TAHAN HOVER` · `● GERAKAN TERDETEKSI!` · `PENGISIAN AIR 48%` · `Kepak sayap 3x untuk keluar`.
+- **Pembaruan `docs/Laporan Capstone Fanamir.docx` & `misc/inject_screenshots_docx.py`:**
+  - Menyisipkan `SS_UI_Event_Danau_MinumAir.png` tepat setelah `Gambar 4.6` pada Subbab `4.5` sebagai **Gambar 4.7** (`Side-Docked Challenge HUD Pengisian Energi Air di Danau Zephyria (PF_VillageChallengeOverlay 416×520 px)`), lengkap dengan bookmark `_Toc202601058` dan entri di `Daftar Gambar`.
+  - Menomori ulang `Foto Pengujian Pemain di Hadapan Kamera Web Memperagakan Pose Kontrol Fanamir` menjadi **Gambar 4.8** di `Daftar Gambar`, Subbab `4.8`, dan `misc/inject_screenshots_docx.py`.
+  - Terverifikasi lewat `python-docx` + SHA-256 (`word/media/image21.png`, seluruh `Gambar 4.1..4.8` `has_img= True`).
 
 ---
 
