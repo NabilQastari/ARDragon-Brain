@@ -14,8 +14,8 @@ updated: 2026-12-03
 ---
 
 ## 2026-12-03 — Penambahan Screenshot Card Minum Air Danau Zephyria (`Gambar 4.7`) ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
-- **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Danau_MinumAir.png`, `1920×1080`, `1,287,958` B):**
-  - Dirender dari Play Mode `MainIsland_Gameplay.unity` pada `SubMarker_DanauZephyria` (`PyrewoodLake`, `#15B-1 Water Siphon`) saat Fanamir melayang di atas danau mengisap air (`WaterSiphon` + `MouthIntake` VFX) dengan Side-Docked Challenge HUD `PF_VillageChallengeOverlay` (`416×520 px`) menampilkan `DANAU ZEPHYRIA` · `TAHAN HOVER` · `● GERAKAN TERDETEKSI!` · `PENGISIAN AIR 48%` · `Kepak sayap 3x untuk keluar`.
+- **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Danau_MinumAir.png`, `1920×1080`, style bersih `03B` tanpa latar 3D):**
+  - Dirender mengikuti format `Gambar 4.6` (`03B_SideDocked_ChallengeHUD_Improved.png`, latar polos + oval `"AREA TENGAH BEBAS 100% UNTUK NAGA FANAMIR"`, font resmi `Fredoka-Bold` & `Nunito-Medium`), menampilkan `QUEST OBJECTIVE` (`Desa Pyrewood (24%) · Ambil Air Danau` / `Tahan Hover (#09) di atas Danau Zephyria`) dan Side-Docked Challenge HUD `PF_VillageChallengeOverlay` (`416×520 px`) untuk `DANAU ZEPHYRIA` · emblem Hover + tetesan air · `TAHAN HOVER` · `Melayang di atas danau` · `● GERAKAN TERDETEKSI!` · `PENGISIAN AIR 47%` (dual-layer ghost bar) · `Kepak sayap 3x untuk keluar`.
 - **Pembaruan `docs/Laporan Capstone Fanamir.docx` & `misc/inject_screenshots_docx.py`:**
   - Menyisipkan `SS_UI_Event_Danau_MinumAir.png` tepat setelah `Gambar 4.6` pada Subbab `4.5` sebagai **Gambar 4.7** (`Side-Docked Challenge HUD Pengisian Energi Air di Danau Zephyria (PF_VillageChallengeOverlay 416×520 px)`), lengkap dengan bookmark `_Toc202601058` dan entri di `Daftar Gambar`.
   - Menomori ulang `Foto Pengujian Pemain di Hadapan Kamera Web Memperagakan Pose Kontrol Fanamir` menjadi **Gambar 4.8** di `Daftar Gambar`, Subbab `4.8`, dan `misc/inject_screenshots_docx.py`.
