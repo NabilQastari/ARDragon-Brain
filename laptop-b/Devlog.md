@@ -13,6 +13,16 @@ updated: 2026-12-03
 
 ---
 
+## 2026-12-03 — Penambahan Screenshot Card Sembur Air Desa Pyrewood (`Gambar 4.8`) ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
+- **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Pyrewood_SemburAir.png`, `1920×1080`, style bersih `03B` tanpa latar 3D):**
+  - Menggabungkan kartu resmi `DESA PYREWOOD` (`SEMBURKAN AIR`, `Buka mulut lebar (#15B)`, emblem naga sembur air, `○ MENUNGGU GERAKAN...`, `PEMADAMAN API 46%`, & `Kepak sayap 3x untuk keluar`) dari `docs/UI_Designs_Reference/03C_SideDocked_3Biome_Showcase.png` ke kanvas `03B_SideDocked_ChallengeHUD_Improved.png`, dilengkapi `QUEST OBJECTIVE` (`Padamkan Api Desa Pyrewood (46%)` / `Buka mulut lebar (#15B) ke arah hutan`).
+- **Pembaruan `docs/Laporan Capstone Fanamir.docx` & `misc/inject_screenshots_docx.py`:**
+  - Menyisipkan `SS_UI_Event_Pyrewood_SemburAir.png` tepat setelah `Gambar 4.7` pada Subbab `4.5` sebagai **Gambar 4.8** (`Side-Docked Challenge HUD Pemadaman Api di Desa Pyrewood (PF_VillageChallengeOverlay 416×520 px)`), lengkap dengan bookmark `_Toc202601059` dan entri `Daftar Gambar`.
+  - Menomori ulang `Foto Pengujian Pemain di Hadapan Kamera Web Memperagakan Pose Kontrol Fanamir` menjadi **Gambar 4.9** di `Daftar Gambar`, Subbab `4.8`, dan `misc/inject_screenshots_docx.py`.
+  - Terverifikasi lewat `python-docx` & SHA-256 (`word/media/image20.png`, seluruh `Gambar 4.1..4.9` berstatus `has_img= True`).
+
+---
+
 ## 2026-12-03 — Penambahan Screenshot Card Minum Air Danau Zephyria (`Gambar 4.7`) ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
 - **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Danau_MinumAir.png`, `1920×1080`, style bersih `03B` tanpa latar 3D):**
   - Dirender mengikuti format `Gambar 4.6` (`03B_SideDocked_ChallengeHUD_Improved.png`, latar polos + oval `"AREA TENGAH BEBAS 100% UNTUK NAGA FANAMIR"`, font resmi `Fredoka-Bold` & `Nunito-Medium`), menampilkan `QUEST OBJECTIVE` (`Desa Pyrewood (24%) · Ambil Air Danau` / `Tahan Hover (#09) di atas Danau Zephyria`) dan Side-Docked Challenge HUD `PF_VillageChallengeOverlay` (`416×520 px`) untuk `DANAU ZEPHYRIA` · emblem Hover + tetesan air · `TAHAN HOVER` · `Melayang di atas danau` · `● GERAKAN TERDETEKSI!` · `PENGISIAN AIR 47%` (dual-layer ghost bar) · `Kepak sayap 3x untuk keluar`.
