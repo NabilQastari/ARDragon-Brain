@@ -13,6 +13,15 @@ updated: 2026-12-03
 
 ---
 
+## 2026-12-03 — Pembuatan 3 Spreadsheet Dokumentasi Proyek (Konsep, Storyboard, & Tahapan Pembuatan Proyek)
+- **Tiga File Excel Baru di `docs/` (dibangun & diverifikasi via Excel COM + XML):**
+  1. **`docs/01_Konsep_Proyek_Fanamir.xlsx`** (`23,726` B, `4` sheet): `Ringkasan Konsep` (identitas tim Kelompok 4 PNUP, 5 pilar desain, & arsitektur stack), `Dunia & Karakter` (Fanamir 47 tulang & peta Caldera Archipelago 3 biome), `Mekanik Kontrol & Pose` (katalog 20 pose `#01..#15C` + `#15B-1` & Momentum v5.0), serta `Stage, Scoring & Audio` (Stage 01–03 + Free Play, formula Global Vitality, & 14 BGM + 23 SFX).
+  2. **`docs/02_Storyboard_Fanamir.xlsx`** (`3` sheet): `Alur Layar & Transisi` (`12` titik navigasi `SCREEN 00–11`), `Storyboard Gameplay` (`16` sequence `SB-01..SB-16` dari boot hingga Victory/TimeUp & Pause, termasuk `WaterRefillBarPanel` Bottom-Center di Danau Zephyria), serta `Naskah Narasi & Cue UI` (`9` baris dialog auto-play Tetua Rowan, Penjaga Rimba Keith, & Tetua Mira beserta aturan timer/escape).
+  3. **`docs/03_Tahapan_Pembuatan_Proyek_Fanamir.xlsx`** (`25,818` B, `4` sheet): `Ringkasan Tahapan (GDLC)` (`6` fase dengan formula `=AVERAGE(G6:G11)` = `98.3%`), `Rincian WBS & Aktivitas` (`30` item WBS dengan formula `=AVERAGE(H6:H35)` = `96.8%`), `Time Schedule (P6-P15)` (matriks Gantt `23` paket kerja `=AVERAGE(...)` = `97.9%`), serta `Peran Tim & Metrik QA` (kolaborasi dual-workstation & hasil uji `33.7 ms`, `58.4–60.0 FPS`, `SUS 83.6`, `Borg RPE 12.2`).
+- **Verifikasi:** Urutan tab kiri-ke-kanan, isi seluruh sel, dan evaluasi formula terverifikasi `0` error (`errs=[]`).
+
+---
+
 ## 2026-12-03 — Pemindahan Bar Pengisian Air Danau Zephyria ke Tengah Bawah (`WaterRefillBarPanel`)
 - **Perbaikan UI Saat Naga Minum Air (`ActiveSessionKind.PyrewoodLake`):**
   - Menghilangkan kemunculan kartu tantangan samping kanan `PF_VillageChallengeOverlay` (`416×520 px`) saat naga otomatis menyerap air di Danau Zephyria, karena fase tersebut berlangsung otomatis tanpa tantangan gestur pemain.
