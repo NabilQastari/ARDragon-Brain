@@ -13,6 +13,16 @@ updated: 2026-12-03
 
 ---
 
+## 2026-12-03 — Pemindahan Bar Pengisian Air Danau Zephyria ke Tengah Bawah (`WaterRefillBarPanel`)
+- **Perbaikan UI Saat Naga Minum Air (`ActiveSessionKind.PyrewoodLake`):**
+  - Menghilangkan kemunculan kartu tantangan samping kanan `PF_VillageChallengeOverlay` (`416×520 px`) saat naga otomatis menyerap air di Danau Zephyria, karena fase tersebut berlangsung otomatis tanpa tantangan gestur pemain.
+  - Menambahkan panel kompak `WaterRefillBarPanel` (`520×108 px`) berjangkar **Bottom-Center** (`anchorMin/Max = (0.5, 0)`, `pivot = (0.5, 0)`, `anchoredPosition = (0, 36)`) di `InGameUICanvas` (`UISceneAndPrefabBuilder.UpgradeGameplayScene`, terpasang di `MainIsland_Gameplay.unity` & `Test_Dragon_Flight.unity`), menampilkan `"PENGISIAN AIR"`, persentase teal (`#2A8C82`), dan dual-layer progress bar biru (`SmoothDamp 0.08s` utama + `0.35s` ghost bar `#FFFDF5`).
+  - Memperbarui `InGameFlightHUD.cs` (`ShowWaterRefillBar`, `UpdateWaterRefillBar`, `HideWaterRefillBar`, `SetVillageChallengeMode(bool active, bool showSidePanel = true)`, serta helper bersama `StepSmoothBar` & `EnsureGhostSprite`), `VillageZoneController.cs` (`PyrewoodLake` masuk/update/auto-release), dan menambahkan asersi posisi/visibilitas pada `Session4VerificationRunner.cs`.
+- **Verifikasi Play Mode (`0` Errors, `0` Warnings):**
+  - `UIJuiceAndLoadingVerificationRunner` (`Lobby -> Loading SCREEN 11 -> MainIsland 3 Biome Minimalist -> Session 4 Danau Zephyria Bottom-Center Bar -> Session 5 GameLoop`) **100% PASSED**, dan scene aktif Unity Editor dikembalikan ke `MainMenu_Lobby.unity`.
+
+---
+
 ## 2026-12-03 — Penambahan Screenshot Card Sembur Air Desa Pyrewood (`Gambar 4.8`) ke Laporan Capstone (`docs/Laporan Capstone Fanamir.docx`)
 - **Screenshot Baru (`docs/figures/raw_screenshots/SS_UI_Event_Pyrewood_SemburAir.png`, `1920×1080`, style bersih `03B` tanpa latar 3D):**
   - Menggabungkan kartu resmi `DESA PYREWOOD` (`SEMBURKAN AIR`, `Buka mulut lebar (#15B)`, emblem naga sembur air, `○ MENUNGGU GERAKAN...`, `PEMADAMAN API 46%`, & `Kepak sayap 3x untuk keluar`) dari `docs/UI_Designs_Reference/03C_SideDocked_3Biome_Showcase.png` ke kanvas `03B_SideDocked_ChallengeHUD_Improved.png`, dilengkapi `QUEST OBJECTIVE` (`Padamkan Api Desa Pyrewood (46%)` / `Buka mulut lebar (#15B) ke arah hutan`).
