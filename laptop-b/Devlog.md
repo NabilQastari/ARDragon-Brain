@@ -4,12 +4,27 @@ tags:
   - devlog
   - laptop-b
 owner: Laptop B
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # 🛠️ Devlog — Laptop B
 
 > Catatan kronologis pengembangan kode, debugging, pengujian Unity/Python, dan hasil build dari **Laptop B**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-07 — Perbaikan Bug Naga Tidak Bergerak di Mode Keyboard & Sinkronisasi Penuh 11 Kontrol Settings
+- **Akar Masalah yang Ditemukan:**
+  1. **Mode `Keyboard` (`Control Input Mode = Keyboard`):** Ketika pemain memilih `Keyboard` di Settings, `UDPPoseReceiver.HandleKeyboardFallback()` hanya menyalakan `_keyboardOverrideActive = true` saat ada tombol ditekan. Begitu tombol `W`/`Space` dilepas di antara ketukan takeoff, `_isTrackingReady` jatuh ke `false` sehingga `DragonFlightController.HandleGroundedState()` mereset `_takeoffFlapCounter = 0` setiap kali tombol dilepas (naga tidak pernah lepas landas), dan di udara naga langsung jatuh ke `Gentle Descent` (`Tracking Lost`). Selain itu `_flapTimer = 0.5f` tidak di-reset saat tombol dilepas dan `UpArrow`/`Y` memaksa `kbArmsAway = true`.
+  2. **Deadzone & Clamping Sensitivitas Kemudi (`Turn Sensitivity` & `Steering Sensitivity`):** `DefaultFlightInputMapper.cs` mengalikan `rawTurn * turnSensitivity` sebelum evaluasi deadzone `±0.08` dan me-clamp ke `[-1, 1]`, sementara `DragonFlightController.cs` juga me-clamp `rEff * SteeringSensitivity` ke `[-1, 1]` sebelum dikalikan `yawTurnSpeed`/`groundTurnSpeed`. Akibatnya nilai `> 1.0x` tidak menambah kecepatan belok pada input penuh (khususnya di mode `Keyboard`).
+  3. **Persistensi Saat Menutup Settings Tanpa Klik `APPLY & CLOSE`:** Menutup Settings lewat `ESC` di `PauseModalUI` atau pindah tab di Lobby belum memicu `DragonGameSettings.SaveAll()` dan belum ada event `OnTurnSensitivityChanged`.
+- **Perbaikan yang Diterapkan:**
+  1. **`UDPPoseReceiver.cs`:** Menjaga `_keyboardOverrideActive = true` dan `_isPoseDetected = true` secara kontinu saat `DragonGameSettings.IsKeyboardInputMode` aktif (sehingga `_takeoffFlapCounter` bertahan di antara ketukan `W`/`Space`), langsung mereset `_flapTimer`/`_isFlapping` saat tombol dilepas di mode offline, mereset input aksi desa saat tombol dilepas, serta memisahkan `UpArrow`/`Y` dari `kbArmsAway` agar `#03 Grounded Look Up` & *Camera Look Rotation* di darat bekerja normal.
+  2. **`DefaultFlightInputMapper.cs` & `DragonFlightController.cs`:** Mengirim `RawTurnInput` mentah tanpa pengali agar deadzone `±0.08` tetap presisi di semua level sensitivitas (`0.06 -> 0.0000` bahkan pada `3.0x * 2.0x`), memisahkan `_currentTurnInput` (ter-clamp `[-1, 1]` untuk banking roll `±40°`) dan `_currentYawTurnRate` (`[-3.5, 3.5]` untuk kecepatan belok darat/udara = `TurnSensitivity * SteeringSensitivity`), serta menjaga state `#08 Glide` saat idle di udara pada mode `Keyboard`.
+  3. **`DragonGameSettings.cs`, `SettingsPanelUI.cs`, & `PauseModalUI.cs`:** Menambahkan event `OnTurnSensitivityChanged`, menyinkronkannya di `SettingsPanelUI`, dan memanggil `DragonGameSettings.SaveAll()` pada `SettingsPanelUI.OnDisable()` serta `PauseModalUI.CloseSettingsSubPanel()`.
+- **Verifikasi Play Mode (`MainMenu_Lobby.unity` & `MainIsland_Gameplay.unity`, `0` Console Errors):**
+  - Seluruh 11 kontrol di `PF_SettingsPanel` (`Master/BGM/SFX Volume`, `Turn Sensitivity`, `Steering Sensitivity`, `Camera Look Rotation`, `Text Auto-Next`, `Steep Bounce Collision`, `In-Game BGM`, `Menu BGM`, & `Control Input Mode`) terverifikasi berfungsi penuh di Lobby & Pause Modal.
+  - Uji Keyboard (`IsTrackingReady=True`, takeoff `W`, glide `40.0 m/s`), yaw scaling (`1.0x*1.0x = 41.2°` vs `2.0x*1.5x = 126.8°`, deadzone `0.06 = 0.0000`), `AudioSystemVerificationRunner` (`37/37` clips 100% PASS), dan `MomentumFlightVerificationRunner` (100% PASS) lulus penuh; scene aktif dikembalikan ke `MainMenu_Lobby.unity`.
 
 ---
 
