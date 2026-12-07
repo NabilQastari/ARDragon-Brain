@@ -13,6 +13,20 @@ updated: 2026-12-08
 
 ---
 
+## 2026-12-08 — Implementasi Pengaturan Bahasa (`Bahasa Indonesia` & `English`) di Settings & Seluruh UI
+- **Fitur yang Ditambahkan:**
+  - Menambahkan `DragonGameSettings.GameLanguage` (`Indonesian = 0` sebagai default, `English = 1`) dengan persistensi `PlayerPrefs` (`"Fanamir_Language"`) dan event `OnLanguageChanged`.
+  - Membuat `DragonLocalization.T(id, en)` (`Assets/_Scripts/UI/DragonLocalization.cs`) dan komponen `LocalizedText` (`Assets/_Scripts/UI/LocalizedText.cs`) agar label statis pada prefab & scene ikut berubah seketika tanpa perlu reload scene.
+  - Menambahkan dropdown ke-12 `Row_Language` (`SolidCameraDropdown` dengan pilihan `"Bahasa Indonesia"` dan `"English"`) pada `PF_SettingsPanel.prefab` & `SettingsPanelUI.cs`, menyesuaikan tinggi kartu menjadi `844 px` (`rowH = 50`, `step = 54`) agar 12 baris + tombol `TERAPKAN & TUTUP` / `APPLY & CLOSE` tampil rapi dengan jarak `54 px` tanpa tumpang tindih.
+  - Melokalisasi teks dinamis serta prompt gameplay di `PoseGuideCatalog.cs`, `PoseGuideOverlayUI.cs`, `LobbyNavigationManager.cs`, `MissionsPanelUI.cs`, `CalibrationPanelUI.cs`, `CameraControlModuleUI.cs`, `LoadingScreenManager.cs`, `InGameFlightHUD.cs`, `FinishModalUI.cs`, `VillageChallengeUI.cs`, `QuestNarrativeUI.cs`, `GameManager.cs`, dan `VillageZoneController.cs` (bebas *em-dash* `—` & tetap menjaga token asersi verifikasi seperti `EMPTY` & `FREE PLAY`).
+  - Memasang binding `LocalizedText.Bind(...)` pada `UISceneAndPrefabBuilder.cs` dan membangun ulang seluruh prefab & scene melalui `DragonWingAR/UI/Build All UI Prefabs and Scenes` (`0` error/warning).
+- **Verifikasi Play Mode (`0` Errors, `0` Warnings):**
+  - **Lobby (`MainMenu_Lobby.unity`):** Switch `Bahasa Indonesia` $\leftrightarrow$ `English` memperbarui Settings, Navbar (`KALIBRASI`/`MISI`/`PENGATURAN` $\leftrightarrow$ `CALIBRATION`/`MISSIONS`/`SETTINGS`), Missions, Calibration, & Pose Guide secara live (`truncated = 0`, `emDash = 0`, visual Settings Game View bersih).
+  - **Gameplay (`MainIsland_Gameplay.unity`):** HUD, Pause Modal, Pause Settings, Finish Modal Victory & Defeat di `Indonesian` & `English` lolos (`truncated = 0`, `emDash = 0`).
+  - **Regresi Suite:** `AudioSystemVerificationRunner` (`37/37` clips 100% PASS), `MomentumFlightVerificationRunner` (100% PASS), & `Session5GameLoopVerificationRunner` (100% PASS); scene aktif dikembalikan ke `MainMenu_Lobby.unity`.
+
+---
+
 ## 2026-12-08 — Perbaikan Layout & Teks `PF_FinishModal` serta Penghapusan Tanda Em-Dash (`—`) di UI
 - **Masalah yang Diperbaiki:**
   1. Banner merah `"WAKTU HABIS! USAHA YANG BAGUS!"` pada `PF_FinishModal.prefab` membungkus 2 baris dan meluap keluar dari batas atas/bawah pita banner (`fontSize = 30f` tanpa auto-sizing).
