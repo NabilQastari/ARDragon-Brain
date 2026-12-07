@@ -4,12 +4,26 @@ tags:
   - devlog
   - laptop-b
 owner: Laptop B
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🛠️ Devlog — Laptop B
 
 > Catatan kronologis pengembangan kode, debugging, pengujian Unity/Python, dan hasil build dari **Laptop B**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-08 — Perbaikan Layout & Teks `PF_FinishModal` serta Penghapusan Tanda Em-Dash (`—`) di UI
+- **Masalah yang Diperbaiki:**
+  1. Banner merah `"WAKTU HABIS! USAHA YANG BAGUS!"` pada `PF_FinishModal.prefab` membungkus 2 baris dan meluap keluar dari batas atas/bawah pita banner (`fontSize = 30f` tanpa auto-sizing).
+  2. Tanda *em-dash* (`—`) muncul pada teks subtitle `FinishModalUI` maupun beberapa pesan UI/status lainnya (`MissionsPanelUI`, `CalibrationPanelUI`, `PythonProcessManager`, `VillageZoneController`, `QuestNarrativeUI`).
+  3. Penataan ruang & konsistensi teks Defeat pada `PF_FinishModal.prefab`: `WaypointCompass` masih muncul di belakang banner atas modal, label `"VITALITAS PULAU"` tidak konsisten *Title Case*, `DefeatNoteBox` (`52 px`) terlalu sempit untuk 2 baris catatan, dan area tombol bawah menyisakan celah kosong besar saat `Btn_NextLevel` disembunyikan tanpa tombol `KEMBALI KE LOBBY` di dalam kartu.
+- **Perubahan yang Diterapkan:**
+  - **`UISceneAndPrefabBuilder.cs` (`BuildFinishModalPrefab`) & `FinishModalUI.cs`:** Melebarkan `HeaderBanner` (`560×77 px`) + `BannerTitle` `NoWrap` auto-size (`16–28 pt`); merapikan posisi `SubtitleStatus` (`y = -168`), `StatsSubPanel` (`y = -202`, `256 px`), & `DefeatNoteBox` (`y = -468`, `70 px` auto-size `12–15.5 pt`); menyelaraskan label `"Vitalitas Pulau"` / `"Vitalitas Global"`; serta menampilkan `Btn_Retry` (`COBA LAGI` hijau di `y = 138`) + `Btn_CardBackToLobby` (`KEMBALI KE LOBBY` krem di `y = 52`) saat Defeat/non-next-level.
+  - **`InGameFlightHUD.cs`:** Menyembunyikan `WaypointCompass` ketika `FinishModal.IsVisible` atau `PauseModal.IsPaused`.
+  - **Penghapusan Em-Dash (`—`):** Menghapus seluruh tanda `—` dari string UI runtime di `FinishModalUI.cs`, `MissionsPanelUI.cs`, `CalibrationPanelUI.cs`, `PythonProcessManager.cs`, `VillageZoneController.cs`, dan `QuestNarrativeUI.cs`, lalu menjalankan `DragonWingAR/UI/Build All UI Prefabs and Scenes`.
+- **Verifikasi Play Mode (`MainIsland_Gameplay.unity`, `0` Console Errors):**
+  - Uji `ShowDefeat` & `ShowVictory` di Play Mode: seluruh teks `lines=1` (`DefeatNoteBox` `lines=2`), `truncated=False`, `emDash=False`, visual Game View bersih, `Session5GameLoopVerificationRunner` **100% PASS**, dan scene aktif dikembalikan ke `MainMenu_Lobby.unity`.
 
 ---
 
