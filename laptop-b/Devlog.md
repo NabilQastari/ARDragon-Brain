@@ -4,12 +4,28 @@ tags:
   - devlog
   - laptop-b
 owner: Laptop B
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 # 🛠️ Devlog — Laptop B
 
 > Catatan kronologis pengembangan kode, debugging, pengujian Unity/Python, dan hasil build dari **Laptop B**. Kembali ke [[00 - Overview]].
+
+---
+
+## 2026-12-10 — Optimasi Pipeline CV Anti-Lag & Build Ulang Standalone Windows64 (`Build/AR Dragon Sky Guardian.exe`)
+- **Akar Masalah Lag CV yang Ditemukan:**
+  1. **Unity Standalone Build Uncapped (`vSyncCount = 0`, `targetFrameRate = -1`):** Build D3D12 di RTX 3050 Laptop GPU berjalan tanpa batas FPS sehingga menyita 100% GPU/CPU dan mencekik inferensi `YOLOv8n-pose` serta MediaPipe.
+  2. **Pipeline Python CV Sekuensial (~75–85 ms/frame / ~12 FPS):** `YOLOv8n-pose` berjalan dengan `imgsz=960` (`25.85 ms` idle), diikuti secara berurutan oleh `HybridPoseTracker` (`24.05–33.56 ms`), `MouthTracker` (`9.5–15.4 ms`, plus fallback full-frame ganda setiap kali wajah hilang), dan encoding JPEG UDP `5053` di thread utama.
+- **Perbaikan yang Diterapkan:**
+  1. **`ARDragonSkyGuardian_CV/hybrid_pose_tracker.py`:** Memecah `refine_keypoints_with_mediapipe()` menjadi `compute_crop_box()`, `detect_landmarks_on_bbox()`, dan `merge_landmarks()` dengan tetap menjaga kompatibilitas penuh API lama.
+  2. **`ARDragonSkyGuardian_CV/mouth_tracker.py`:** Menambahkan cooldown `_missed_full_frame_counter` (fallback full-frame tiap 4 frame hilang) untuk mencegah double-inference saat wajah sementara keluar crop.
+  3. **`ARDragonSkyGuardian_CV/active_cv_sender.py`:** Menurunkan `yolo_imgsz` ke `640` native dengan `torch.inference_mode()`, menjalankan `HybridPoseTracker` (menggunakan `prev_player_bbox` dengan validasi batas crop) dan `MouthTracker` secara paralel via `ThreadPoolExecutor(max_workers=2)` bersamaan dengan inferensi GPU YOLO, serta meng-offload `draw_debug_overlay` (`640×360` pada mode `--headless`) + `VideoUDPSender.send_frame` ke thread background single-slot `CV_Video_Sender`.
+  4. **`AR Dragon Sky Guardian/Assets/_Scripts/UI/DragonGameSettings.cs`:** Menambahkan batas `QualitySettings.vSyncCount = 0; Application.targetFrameRate = 60;` saat `!Application.isEditor` di `EnsureInit()` agar game tetap mulus 60 FPS tanpa mencekik proses CV.
+  5. **Build Ulang Player (`Build/AR Dragon Sky Guardian.exe`):** Menjalankan `unity build --target StandaloneWindows64` (`Unity 6000.3.7f1`) dan menghasilkan `Build/AR Dragon Sky Guardian.exe` (`667,648` B), `Assembly-CSharp.dll` (`436,736` B), dan `level0..level2` terbaru dengan `0` errors & `0` warnings.
+- **Verifikasi:**
+  - Seluruh **7 suite uji Python CV** (`test_all_17_poses_alignment.py`, `test_momentum_and_control_revision.py`, `test_additional_gestures.py`, `test_e2e_flight_physics.py`, `test_tahap1_face_tracking.py` `8/8`, `test_phase1_validation.py` `8/8`, `test_phase5_validation.py` `7/7`) **100% PASS**.
+  - Uji mock E2E `active_cv_sender.py --headless`: `STEADY_FPS = 23.64` (`42.30 ms/frame`, `65/65` paket pose `46` token UDP `15052` & `64` paket video UDP `15053`), meningkat hampir 2x lipat dibanding ~12 FPS sekuensial sebelumnya.
 
 ---
 
