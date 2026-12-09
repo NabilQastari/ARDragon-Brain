@@ -13,6 +13,11 @@ updated: 2026-12-10
 
 ---
 
+## 2026-12-10 — Penyiapan Gambar Dokumentasi Poin 11 Logbook (`Gambar_11_VFX_Skybox_Awan_Momentum.png`)
+- Menyusun kolase 2×2 (`1898×1182 px`) di `docs/figures/Gambar_11_VFX_Skybox_Awan_Momentum.png` dari 4 screenshot resmi `docs/figures/raw_screenshots/` (`SS_Sesi4B_Flight_PropellerDash_FOV85.png`, `SS_Sesi4B_Pyrewood_WaterBreath_Steam.png`, `SS_Sesi4B_Solaria_CelestialDewRain.png`, `SS_Sesi4B_Zephyria_SmogAndWindGust.png`) untuk mengisi **Gambar 11** (*Implementasi 10 VFX Effekseer, skybox biome, & awan 3D*) pada logbook proyek.
+
+---
+
 ## 2026-12-10 — Optimasi Pipeline CV Anti-Lag & Build Ulang Standalone Windows64 (`Build/AR Dragon Sky Guardian.exe`)
 - **Akar Masalah Lag CV yang Ditemukan:**
   1. **Unity Standalone Build Uncapped (`vSyncCount = 0`, `targetFrameRate = -1`):** Build D3D12 di RTX 3050 Laptop GPU berjalan tanpa batas FPS sehingga menyita 100% GPU/CPU dan mencekik inferensi `YOLOv8n-pose` serta MediaPipe.
